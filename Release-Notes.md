@@ -1,4 +1,8 @@
-# 1.7 (2024-07-??)
+# 1.7.1 (2024-07-12)
+
+Fix to including 2 missing files in the packaged build.
+
+# 1.7 (2024-07-11)
 
 A [first person example project](https://github.com/i486dx2labs/UEConveyorBeltGame) was created in GitHub to better demonstrate the plugin and also gather ideas from a more realistic use case. Many changes were made so that the plugin is easier to use, and unfortunately some of them are breaking changes.
 
