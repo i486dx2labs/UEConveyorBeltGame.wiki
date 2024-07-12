@@ -67,8 +67,3 @@ graph TB
 ## Limitations
 
 ## Troubleshooting
-
-<!--
-Quicklinks:
-* Mermaid flowchart doc: https://mermaid.js.org/syntax/flowchart.html
--->
