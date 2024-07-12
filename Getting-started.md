@@ -10,13 +10,7 @@
 1. Search for `belt`.
 1. Enable the `Conveyor Belt System` plugin.
 
-![1](../blob/master/assets/getting-started-enable-plugin.png?raw=true)
-
-![2](../../../github/docs/blob/master/assets/getting-started-enable-plugin.png?raw=true)
-
-![3](/../../../../github/docs/blob/master/assets/getting-started-enable-plugin.png?raw=true)
-
-![4](https://github.com/i486dx2labs/UEConveyorBeltGame.wiki/blob/master/assets/getting-started-enable-plugin.png?raw=true)
+![1](./assets/getting-started-enable-plugin.png)
 
 ## Blueprints
 
