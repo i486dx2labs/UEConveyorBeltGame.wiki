@@ -32,15 +32,15 @@ graph TB
     C --> |has one or more| S
 ```
 
-## Producers and consumers
-
-## Operators
-
-# Actors
+## Socket
 
 ## Connector
 
 ## Belt
+
+## Producers and consumers
+
+## Operators
 
 # Features
 
