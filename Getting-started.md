@@ -18,7 +18,7 @@
 1. Create or open your `Game Mode` blueprint.
 1. Click `Class Settings`, find the `Interfaces` section, and under `Implemented Interfaces` add the `ConveyorBeltGameModeInterface` element.
 
-![](getting-started-game-mode-add-interface.png)
+![](./assets/getting-started-game-mode-add-interface.png)
 
 ## C++
 
