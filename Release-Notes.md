@@ -2,8 +2,7 @@
 
 A [first person example project](https://github.com/i486dx2labs/UEConveyorBeltGame) was created in GitHub to better demonstrate the plugin and also gather ideas from a more realistic use case. Many changes were made so that the plugin is easier to use, and unfortunately some of them are breaking changes.
 
-## Connector changes
-
+Connector changes:
 * Renamed `BP_ConveyorBelt_Connector_Distributor` to `BP_ConveyorBelt_Distributor` to keep the naming standard (and similarly its child blueprints).
 * Created a `BP_ConveyorBelt_Connector_Hatch` base blueprint for hatch in/out.
 * Added placement flags: `bCanPlaceOnGround`, `bCanPlaceOnFoundation`, `bCanPlaceOnWall`, and `bCanPlaceOnCeiling`.
@@ -16,19 +15,16 @@ A [first person example project](https://github.com/i486dx2labs/UEConveyorBeltGa
 * Distributors can now adjust their height, similar to the ground support connector.
 * Recreated simple collisions for some connectors.
 
-## Belt changes
-
+Belt changes:
 * Added an optional `ChainingMode` parameter to the belt's `AcceptLayout` function to easily handle belt connections at both ends after laying it out.
 * Added the method `ApplyMaterial()`: applies the given material to all visible meshes (useful to apply temporary holograms).
 * Added the method `ApplyOriginalMaterial()`: applies/restores the original material.
 * Bug fix: properly restore links after replacing and restoring linked belts.
 
-## Belt segment changes
-
+Belt segment changes:
 * Standardized the material slot names: `Track`, `Guardrail`, and `Light`.
 
-## Socket changes
-
+Socket changes:
 * Its collider is now a `WorldDynamic` object that's set to overlap the `Camera` channel. Allows multi-line tracing to detect sockets on top of each other (e.g.: in the ground support connector).
 
 # 1.6 (2024-06-10)
