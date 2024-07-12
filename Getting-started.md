@@ -16,9 +16,22 @@
 ## Blueprints
 
 1. Create or open your `Game Mode` blueprint.
-1. Click `Class Settings`, find the `Interfaces` section, and under `Implemented Interfaces` add the `ConveyorBeltGameModeInterface` element.
+1. Click `Class Settings`, find the `Interfaces` section, and under `Implemented Interfaces` add select `ConveyorBeltGameModeInterface`.
 
 ![](./assets/getting-started-game-mode-add-interface.png)
+
+1. This interface requires implementing a single function to retrieve the Conveyor Belt System’s manager - `GetConveyorBeltManager()`. Let's create the manager first.
+1. In the blueprint's `Event Graph`, use the `Event BeginPlay` node to invoke a new function named `CreateConveyorBeltManager`.
+
+![](./assets/getting-started-game-mode-begin-play.png)
+
+1. This function should spawn the manager and set it to an attribute. In the `Class` parameter, use the default manager blueprint provided by the plugin: `BP_ConveyorBelt_Manager`.
+
+![](./assets/getting-started-game-mode-create-manager.png)
+
+1. Now going back to the `GetConveyorBeltManager`, all we have to do is return the attribute.
+
+![](./assets/getting-started-game-mode-get-manager.png)
 
 ## C++
 
