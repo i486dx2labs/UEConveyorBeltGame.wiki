@@ -66,9 +66,9 @@ Socket changes:
 * Added automated tests to check the `Builder` and `Layouter` validations (invalid scenarios).
 * `ConveyorBeltManager` now extends `AInfo` instead of `AActor`, as done in Unreal Engine code for manager actors.
 
-# 1.1
+# 1.1 (2024-04-19)
 
-* Version skipped to keep the main plugin's version number in sync with the minor version number.
+* Changed some settings in the plugin's descriptor.
 
 # 1.0 (2024-04-18)
 
