@@ -42,34 +42,34 @@ A [first person example project](https://github.com/i486dx2labs/UEConveyorBeltGa
 * Fixes a bug when restoring conveyor belt state (the item consumer wouldn't be set in some cases). Thanks Cora for the tip.
 * The sandbox map's connect operation now snaps the belt to the socket under the mouse cursor.
 
-## 1.5 (2024-05-16)
+# 1.5 (2024-05-16)
 
 * Allow destroying connectors while keeping the belts working.
 * Save/restore improvements to allow for more complex connectors like mergers and splitters (coming up in a future version).
 
-## 1.4 (2024-05-05)
+# 1.4 (2024-05-05)
 
 * Added the `Linker` operator to allow chaining shorter belt sections instead of merging everything into a single long belt. Allows deleting those shorter belts later on.
 * Set default culling distance for all actors.
 * Belts will enter slow ticking mode when culled.
 
-## 1.3 (2024-04-28)
+# 1.3 (2024-04-28)
 
 * Added a wall mount connector.
 * Added a flag to connectors (`bIsReversible`) to allow creating 2-way connectors. They will flip the sockets' direction based on the direction of the incoming belt during layout.
 * Changed the merger to retrieve both the extended and destroyed belts when the operation is successful.
 * Launched identical version for Unreal Engine 5.4.
 
-## 1.2 (2024-04-20)
+# 1.2 (2024-04-20)
 
 * Move some validations from the `Builder` to the `Layouter` class.
 * Added automated tests to check the `Builder` and `Layouter` validations (invalid scenarios).
 * `ConveyorBeltManager` now extends `AInfo` instead of `AActor`, as done in Unreal Engine code for manager actors.
 
-## 1.1
+# 1.1
 
 * Version skipped to keep the main plugin's version number in sync with the minor version number.
 
-## 1.0 (2024-04-18)
+# 1.0 (2024-04-18)
 
 * First version published to the UE Marketplace.
