@@ -1,14 +1,8 @@
 # Intro
 
-# Getting started
+Before reading the documentation I recommended you to follow the [Getting started]() guide, which shows how to enable the plugin and create the first belt.
 
-## Blueprints
-
-## C++
-
-# Concepts
-
-## Key elements
+# Key concepts
 
 ```mermaid
 graph TB
@@ -32,33 +26,47 @@ graph TB
     C --> |has one or more| S
 ```
 
-## Socket
+# Sockets
 
-## Connector
+## Raycasting
 
-## Belt
+# Connectors
 
-## Producers and consumers
+## Changing the height
 
-## Operators
+## Adding your own connectors
 
-# Features
+# Belts
 
 ## Building and laying out belts
 
 ## Chaining belts
 
-## Upgrading and downgrading belts
+## Upgrading and downgrading
 
-## Saving and restoring state
+## Adding your own belt segments
+
+# Items
 
 ## Spawning items
 
-# Performance considerations
+## Item producers
 
-# Limitations
+## Item consumers
 
-# Troubleshooting
+# State management
+
+## Saving state
+
+## Restoring state
+
+# Other considerations
+
+## Performance
+
+## Limitations
+
+## Troubleshooting
 
 <!--
 Quicklinks:
