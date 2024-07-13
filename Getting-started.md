@@ -101,7 +101,7 @@ AConveyorBeltManager *ACustomGameMode::GetConveyorBeltManager_Implementation()
     return ConveyorBeltManager;
 }
 ```
-3. Now follow the same steps of the section [Add the connectors to a map](./Getting-started.md#add-the-connectors-to-a-map).
+3. Now follow the same steps of the section [Add the connectors to a map](./Getting-started#add-the-connectors-to-a-map).
 4. Create a SimpleBeltBuilderActor to create the belt.
 ```c++
 // SimpleBeltBuilderActor.h
