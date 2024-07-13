@@ -3,7 +3,8 @@ Welcome to the **Conveyor Belt System** wiki.
 * Start by reading the [Getting started](./Getting-started) guide.
 * Then read the [full documentation](./Documentation).
 * Checkout and play with the [example project](../).
-* Request features, improvements, and bug fixes in the [Issues](../issues) section.
+* Request features, improvements, and bug fixes in the [issues](../issues) section.
+* Understand the latest changes in the [release notes](./Release-Notes).
 
 <!--
 Quicklinks:
