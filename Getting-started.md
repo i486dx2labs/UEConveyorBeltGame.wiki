@@ -18,7 +18,7 @@
 The `Conveyor Belt Manager` is a singleton object that provides all the operations to work with conveyor belts. It allows configuring a bunch of things, but for now all we need to do is to create and store it in the game mode.
 
 1. Create or open your `Game Mode` blueprint.
-1. Click `Class Settings`, find the `Interfaces` section, and under `Implemented Interfaces` add select `ConveyorBeltGameModeInterface`.
+1. Click `Class Settings`, find the `Interfaces` section, and under `Implemented Interfaces` select `ConveyorBeltGameModeInterface`.
 
 ![](./assets/getting-started-game-mode-add-interface.png)
 
@@ -34,7 +34,7 @@ The `Conveyor Belt Manager` is a singleton object that provides all the operatio
 
 ![](./assets/getting-started-game-mode-get-manager.png)
 
-## Add the connectors
+## Add the connectors to a map
 
 1. Open or create a map.
 1. Set your custom `Game Mode` as an override in the `World Settings` tab.
@@ -45,19 +45,31 @@ The `Conveyor Belt Manager` is a singleton object that provides all the operatio
 
 ![](./assets/getting-started-ground-support-search.png)
 
-1. Drag a ground support to the map and place it at the origin. This will be the *upstream connector*.
-1. Add another ground support 200 units directly in front of the previous one. This will be the *downstream connector*.
+1. Drag a ground support to the map and place it somewhere. This will be the *upstream connector*.
+1. Add another ground support directly in front of the previous one. This will be the *downstream connector*.
 
-![](./assets/ggetting-started-ground-support-placed.png)
+![](./assets/getting-started-ground-support-placed.png)
 
 ## Build the belt
 
-1. Now create a blueprint with an `Actor` parent class, naming it `BP_SimpleBeltBuilder`.
+1. Create a blueprint with an `Actor` parent class, naming it `BP_SimpleBeltBuilder`.
 1. Open the created blueprint.
 1. Add variables for each connector. Their type should be `ConveyorBeltConnector`.
 1. Make sure the variables are public and editable by clicking on the eye icon.
 1. Open the `Event Graph` then invoke the manager’s function named `BuildOneShotUsingConnectors()` as shown below.
 1. Also select one of the provided belt segment types.
+
+![](./assets/getting-started-belt-builder.png)
+
+1. You can now hit `Save` and `Compile`, then close the blueprint.
+1. Drag the created blueprint to the map.
+1. Select the created actor and set the `Upstream` and `Downstream` references with the connectors you placed previously.
+
+![](./assets/getting-started-belt-builder-settings.png)
+
+1. Hit the `Play` button. You should see the conveyor belt without any items being carried.
+
+![](./assets/getting-started-belt-built.png)
 
 # C++ setup
 
