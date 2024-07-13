@@ -1,6 +1,4 @@
-# Getting started
-
-## Enabling the plugin
+# Enabling the plugin
 
 1. After purchasing the plugin, open its [store listing page](https://www.unrealengine.com/marketplace/en-US/product/25a68e340b664389b2bd71f405b4d763) and click on `Open in Launcher`.
 1. Now in `Epic Games Launcher`, click on the `Install to Engine` button.
@@ -13,28 +11,56 @@
 
 ![](./assets/getting-started-enable-plugin.png)
 
-## Blueprints
+# Blueprint setup
+
+## Create the manager
+
+The `Conveyor Belt Manager` is a singleton object that provides all the operations to work with conveyor belts. It allows configuring a bunch of things, but for now all we need to do is to create and store it in the game mode.
 
 1. Create or open your `Game Mode` blueprint.
 1. Click `Class Settings`, find the `Interfaces` section, and under `Implemented Interfaces` add select `ConveyorBeltGameModeInterface`.
 
 ![](./assets/getting-started-game-mode-add-interface.png)
 
-1. This interface requires implementing a single function to retrieve the Conveyor Belt System’s manager - `GetConveyorBeltManager()`. Let's create the manager first.
-1. In the blueprint's `Event Graph`, use the `Event BeginPlay` node to invoke a new function named `CreateConveyorBeltManager`.
-
-![](./assets/getting-started-game-mode-begin-play.png)
-
-1. This function should spawn the manager and set it to an attribute. In the `Class` parameter, use the default manager blueprint provided by the plugin: `BP_ConveyorBelt_Manager`.
+1. This interface requires implementing a single function to retrieve the Conveyor Belt System’s manager - `GetConveyorBeltManager`.
+1. Let's create the manager first. Add a function named `CreateConveyorBeltManager`.
+1. This function should spawn the manager and set it to an attribute.
+1. In the `Class` parameter, use the default manager blueprint provided by the plugin: `BP_ConveyorBelt_Manager`.
 
 ![](./assets/getting-started-game-mode-create-manager.png)
 
-1. Now going back to the `GetConveyorBeltManager`, all we have to do is return the attribute.
+1. Now going back to `GetConveyorBeltManager`. After we selected the interface, this function was automatically added as an override.
+1. Open this function and implement it like shown:
 
 ![](./assets/getting-started-game-mode-get-manager.png)
 
-## C++
+## Add the connectors
 
-## Next steps
+1. Open or create a map.
+1. Set your custom `Game Mode` as an override in the `World Settings` tab.
+1. Open the `Content Drawer`.
+1. Click the `Settings` button and ensure both `Show Engine Content` and `Show Plugin Content` are selected.
+1. Select the `All` root folder.
+1. Search for `BP_ConveyorBelt_Support_Ground`.
+
+![](./assets/getting-started-ground-support-search.png)
+
+1. Drag a ground support to the map and place it at the origin. This will be the *upstream connector*.
+1. Add another ground support 200 units directly in front of the previous one. This will be the *downstream connector*.
+
+![](./assets/ggetting-started-ground-support-placed.png)
+
+## Build the belt
+
+1. Now create a blueprint with an `Actor` parent class, naming it `BP_SimpleBeltBuilder`.
+1. Open the created blueprint.
+1. Add variables for each connector. Their type should be `ConveyorBeltConnector`.
+1. Make sure the variables are public and editable by clicking on the eye icon.
+1. Open the `Event Graph` then invoke the manager’s function named `BuildOneShotUsingConnectors()` as shown below.
+1. Also select one of the provided belt segment types.
+
+# C++ setup
+
+# Next steps
 
 Checkout and open the example project.
