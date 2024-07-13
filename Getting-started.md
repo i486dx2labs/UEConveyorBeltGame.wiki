@@ -20,7 +20,7 @@ The `Conveyor Belt Manager` is a singleton object that provides all the operatio
 1. Create or open your `Game Mode` blueprint.
 1. Click `Class Settings`, find the `Interfaces` section, and under `Implemented Interfaces` select `ConveyorBeltGameModeInterface`.
 ![](./assets/getting-started-game-mode-add-interface.png)
-1. This interface requires implementing a single function to retrieve the Conveyor Belt System’s manager - `GetConveyorBeltManager`.
+1. This interface requires implementing a single function to retrieve the Conveyor Belt System's manager - `GetConveyorBeltManager`.
 1. Let's create the manager first. Add a function named `CreateConveyorBeltManager`.
 1. This function should spawn the manager and set it to an attribute.
 1. In the `Class` parameter, use the default manager blueprint provided by the plugin: `BP_ConveyorBelt_Manager`.
@@ -48,7 +48,7 @@ The `Conveyor Belt Manager` is a singleton object that provides all the operatio
 1. Open the created blueprint.
 1. Add variables for each connector. Their type should be `ConveyorBeltConnector`.
 1. Make sure the variables are public and editable by clicking on the eye icon.
-1. Open the `Event Graph` then invoke the manager’s function named `BuildOneShotUsingConnectors` as shown below.
+1. Open the `Event Graph` then invoke the manager's function named `BuildOneShotUsingConnectors` as shown below.
 1. Also select one of the provided belt types.
 ![](./assets/getting-started-belt-builder.png)
 1. You can now hit `Save` and `Compile`, then close the blueprint.
@@ -63,7 +63,7 @@ The `Conveyor Belt Manager` is a singleton object that provides all the operatio
 When working with C++, the steps are basically the same but using code.
 
 1. Modify your custom `Game Mode` class so that it implements the interface `IConveyorBeltGameModeInterface`.
-2. This interface requires implementing a single function to retrieve the Conveyor Belt System’s manager - `GetConveyorBeltManager`.
+2. This interface requires implementing a single function to retrieve the Conveyor Belt System's manager - `GetConveyorBeltManager`.
 ```c++
 // CustomGameMode.h
 
@@ -102,7 +102,7 @@ AConveyorBeltManager *ACustomGameMode::GetConveyorBeltManager_Implementation()
 }
 ```
 3. Now follow the same steps of the section [Add the connectors to a map](./Getting-started#add-the-connectors-to-a-map).
-4. Create a SimpleBeltBuilderActor to create the belt.
+4. Create a `SimpleBeltBuilderActor` to build the belt.
 ```c++
 // SimpleBeltBuilderActor.h
 
@@ -133,6 +133,8 @@ protected:
 };
 ```
 ```c++
+// SimpleBeltBuilderActor.cpp
+
 #include "SimpleBeltBuilderActor.h"
 #include "ConveyorBeltManager.h"
 #include "ConveyorBeltUtility.h"
@@ -157,10 +159,10 @@ void ASimpleBeltBuilderActor::BeginPlay()
 }
 ```
 5. Drag the `SimpleBeltBuilderActor` class to the map so that an actor is created from it.
-6. Select the created actor, then set the `Upstream` and `Downstream` references with the connectors you placed previously, and also the belt’s type.
+6. Select the created actor, set the `Upstream` and `Downstream` references with the connectors you placed previously, and also set the belt's type.
 7. Hit the `Play` button and you should see the conveyor belt (without any items being carried).
 
 # Next steps
 
-1. Checkout and open the [example project](https://github.com/i486dx2labs/UEConveyorBeltGame).
+1. Checkout the [example project](https://github.com/i486dx2labs/UEConveyorBeltGame).
 1. Read the full [documentation](https://github.com/i486dx2labs/UEConveyorBeltGame/wiki/Documentation).
