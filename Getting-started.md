@@ -19,9 +19,7 @@ The `Conveyor Belt Manager` is a singleton object that provides all the operatio
 
 1. Create or open your `Game Mode` blueprint.
 1. Click `Class Settings`, find the `Interfaces` section, and under `Implemented Interfaces` select `ConveyorBeltGameModeInterface`.
-
 ![](./assets/getting-started-game-mode-add-interface.png)
-
 1. This interface requires implementing a single function to retrieve the Conveyor Belt System’s manager - `GetConveyorBeltManager`.
 1. Let's create the manager first. Add a function named `CreateConveyorBeltManager`.
 1. This function should spawn the manager and set it to an attribute.
