@@ -48,18 +48,119 @@ The `Conveyor Belt Manager` is a singleton object that provides all the operatio
 1. Open the created blueprint.
 1. Add variables for each connector. Their type should be `ConveyorBeltConnector`.
 1. Make sure the variables are public and editable by clicking on the eye icon.
-1. Open the `Event Graph` then invoke the manager’s function named `BuildOneShotUsingConnectors()` as shown below.
-1. Also select one of the provided belt segment types.
+1. Open the `Event Graph` then invoke the manager’s function named `BuildOneShotUsingConnectors` as shown below.
+1. Also select one of the provided belt types.
 ![](./assets/getting-started-belt-builder.png)
 1. You can now hit `Save` and `Compile`, then close the blueprint.
 1. Drag the created blueprint to the map.
 1. Select the created actor and set the `Upstream` and `Downstream` references with the connectors you placed previously.
 ![](./assets/getting-started-belt-builder-settings.png)
-1. Hit the `Play` button. You should see the conveyor belt without any items being carried.
+1. Hit the `Play` button and you should see the conveyor belt (without any items being carried).
 ![](./assets/getting-started-belt-built.png)
 
 # C++ setup
 
+When working with C++, the steps are basically the same but using code.
+
+1. Modify your custom `Game Mode` class so that it implements the interface `IConveyorBeltGameModeInterface`.
+1. This interface requires implementing a single function to retrieve the Conveyor Belt System’s manager - `GetConveyorBeltManager`.
+```c++
+// CustomGameMode.h
+
+#pragma once
+
+#include "ConveyorBeltGameModeInterface.h"
+#include "CoreMinimal.h"
+#include "GameFramework/GameModeBase.h"
+#include "CustomGameMode.generated.h"
+
+UCLASS()
+class MYGAME_API ACustomGameMode : public AGameModeBase, public IConveyorBeltGameModeInterface
+{
+    GENERATED_BODY()
+
+private:
+    TObjectPtr<AConveyorBeltManager> ConveyorBeltManager;
+
+public:
+    UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Conveyor Belt System")
+    AConveyorBeltManager *GetConveyorBeltManager();
+};
+```
+```c++
+// CustomGameMode.cpp
+
+#include "CustomGameMode.h"
+
+AConveyorBeltManager *ACustomGameMode::GetConveyorBeltManager_Implementation()
+{
+    if (!IsValid(ConveyorBeltManager))
+    {
+        ConveyorBeltManager = (AConveyorBeltManager *)GetWorld()->SpawnActor(AConveyorBeltManager::StaticClass());
+    }
+    return ConveyorBeltManager;
+}
+```
+1. Now follow the same steps of the section `Add the connectors to a map`.
+1. Create a SimpleBeltBuilderActor to create the belt.
+```c++
+// SimpleBeltBuilderActor.h
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "ConveyorBeltConnector.h"
+#include "GameFramework/Actor.h"
+#include "SimpleBeltBuilderActor.generated.h"
+
+UCLASS()
+class UNREALMARKETPLACE_API ASimpleBeltBuilderActor : public AActor
+{
+    GENERATED_BODY()
+
+public:
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Conveyor Belt System")
+    TObjectPtr<AConveyorBeltConnector> Upstream;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Conveyor Belt System")
+    TObjectPtr<AConveyorBeltConnector> Downstream;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Conveyor Belt System")
+    TSubclassOf<AConveyorBeltActor> BeltType;
+
+protected:
+    virtual void BeginPlay() override;
+};
+```
+```c++
+#include "SimpleBeltBuilderActor.h"
+#include "ConveyorBeltManager.h"
+#include "ConveyorBeltUtility.h"
+
+void ASimpleBeltBuilderActor::BeginPlay()
+{
+    Super::BeginPlay();
+
+    auto Manager{UConveyorBeltUtility::FindConveyorBeltManager(this /*World*/)};
+
+    if (!IsValid(Manager))
+    {
+        UE_LOG(LogTemp, Warning, TEXT("Could not find Conveyor Belt System manager"));
+
+        return;
+    }
+
+    if (Manager->BuildOneShotUsingConnectors(Upstream, Downstream, BeltType))
+    {
+        UE_LOG(LogTemp, Display, TEXT("Conveyor belt successfully built"));
+    }
+}
+```
+1. Drag the `SimpleBeltBuilderActor` class to the map so that an actor is created from it.
+1. Select the created actor, then set the `Upstream` and `Downstream` references with the connectors you placed previously, and also the belt’s type.
+1. Hit the `Play` button and you should see the conveyor belt (without any items being carried).
+
 # Next steps
 
-Checkout and open the example project.
+1. Checkout and open the [example project](https://github.com/i486dx2labs/UEConveyorBeltGame).
+1. Read the full [documentation](https://github.com/i486dx2labs/UEConveyorBeltGame/wiki/Documentation).
