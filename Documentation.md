@@ -1,6 +1,6 @@
 # Intro
 
-Before reading the documentation I recommended you to follow the [Getting started]() guide, which shows how to enable the plugin and create the first belt.
+Before reading this documentation I recommended you to follow the [Getting started](./Getting-started.md) guide, which shows how to enable the plugin and create the first belt.
 
 # Key concepts
 

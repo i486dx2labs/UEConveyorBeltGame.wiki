@@ -63,7 +63,7 @@ The `Conveyor Belt Manager` is a singleton object that provides all the operatio
 When working with C++, the steps are basically the same but using code.
 
 1. Modify your custom `Game Mode` class so that it implements the interface `IConveyorBeltGameModeInterface`.
-1. This interface requires implementing a single function to retrieve the Conveyor Belt System’s manager - `GetConveyorBeltManager`.
+2. This interface requires implementing a single function to retrieve the Conveyor Belt System’s manager - `GetConveyorBeltManager`.
 ```c++
 // CustomGameMode.h
 
@@ -101,8 +101,8 @@ AConveyorBeltManager *ACustomGameMode::GetConveyorBeltManager_Implementation()
     return ConveyorBeltManager;
 }
 ```
-1. Now follow the same steps of the section `Add the connectors to a map`.
-1. Create a SimpleBeltBuilderActor to create the belt.
+3. Now follow the same steps of the section [Add the connectors to a map](./Getting-started.md#add-the-connectors-to-a-map).
+4. Create a SimpleBeltBuilderActor to create the belt.
 ```c++
 // SimpleBeltBuilderActor.h
 
@@ -156,9 +156,9 @@ void ASimpleBeltBuilderActor::BeginPlay()
     }
 }
 ```
-1. Drag the `SimpleBeltBuilderActor` class to the map so that an actor is created from it.
-1. Select the created actor, then set the `Upstream` and `Downstream` references with the connectors you placed previously, and also the belt’s type.
-1. Hit the `Play` button and you should see the conveyor belt (without any items being carried).
+5. Drag the `SimpleBeltBuilderActor` class to the map so that an actor is created from it.
+6. Select the created actor, then set the `Upstream` and `Downstream` references with the connectors you placed previously, and also the belt’s type.
+7. Hit the `Play` button and you should see the conveyor belt (without any items being carried).
 
 # Next steps
 
