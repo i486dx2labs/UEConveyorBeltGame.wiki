@@ -13,6 +13,8 @@
 
 # Blueprint setup
 
+The steps listed below are implemented in the tutorial folder (`Content\Tutorial`) of the [example project](https://github.com/i486dx2labs/UEConveyorBeltGame).
+
 ## Create the manager
 
 The `Conveyor Belt Manager` is a singleton object that provides all the operations to work with conveyor belts. It allows configuring a bunch of things, but for now all we need to do is to create and store it in the game mode.
