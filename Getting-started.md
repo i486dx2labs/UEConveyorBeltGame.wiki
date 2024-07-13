@@ -64,6 +64,24 @@ The `Conveyor Belt Manager` is a singleton object that provides all the operatio
 
 When working with C++, the steps are basically the same but using code.
 
+1. Open your project's `Build.cs` file, and under `PrivateDependencyModuleNames` add the `ConveyorBeltSystem` module.
+```c++
+// YourProject.Build.cs
+
+using UnrealBuildTool;
+
+public class YourProject : ModuleRules
+{
+	public YourProject(ReadOnlyTargetRules Target) : base(Target)
+	{
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore" });
+
+		PrivateDependencyModuleNames.AddRange(new string[] { "ConveyorBeltSystem" });
+	}
+}
+```
 1. Modify your custom `Game Mode` class so that it implements the interface `IConveyorBeltGameModeInterface`.
 2. This interface requires implementing a single function to retrieve the Conveyor Belt System's manager - `GetConveyorBeltManager`.
 ```c++

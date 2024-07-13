@@ -47,7 +47,9 @@ At runtime you will probably be raycasting to find an input socket for a new bel
 
 # Connectors
 
-An actor that can be placed directly in the world or inside other actors through a `Child Actor Component`, and provides input/output sockets. The plugin includes connectors you can use like the `Ground Support`, the `Hatch`, the `Wall Mount`, and others. While the `Ground Support` and `Wall Mount` are supposed to be placed directly in the world, the `Hatch` can be attached to your own buildings. Some connectors are 1-way (they include arrows to make its direction clear), while others are 2-way (they have no arrows and can dynamically flip the sockets' orientation based on the direction of the incoming belt).
+Connectors are actors that can either be placed directly in the world (let's call them `detached connectors`), or inside other actors through a `Child Actor Component` (let's call them `child connectors`). Their main goal is to provide one or more input/output sockets. The plugin includes a handful of connectors you can use out of the box. The `Ground Support` and `Wall Mount` are examples of detached connectors, while the `Hatch` is supposed to be a child connector.
+
+Some connectors are `1-way` and others are `2-way` - these are reversible, that is, they can dynamically flip the sockets' orientation based on the direction of the incoming belt. In order to support placement, there are 4 flags you can use: `Can Place On Ground`, `Can Place On Foundation`, `Can Place On Wall`, `Can Place On Ceiling`.
 
 <details>
 <summary>You can find all the provided connectors in the plugin's content folder</summary>
@@ -60,16 +62,7 @@ An actor that can be placed directly in the world or inside other actors through
 
 Some connectors like the `Ground Support` and the `Distributor` (splitters and mergers) support changing their height. Such information is stored in an attribute called `Offset` which represents how far it is from it's base location, using a number of steps from `0` to `5`. It uses a generic name because other connectors might implement such feature not with height, but a distance from the ceiling or from the wall, for instance.
 
-<details>
-<summary>Connectors with height variation</summary>
-
-![](./assets/documentation-connectors-height.png)
-
-</details>
-
-## Socket positioning
-
-If you're going to use the connectors provided by the plugin, use this table to see the offset steps and their target socket height (`Z` world position).
+This table shows the offset steps and their target socket height (`Z world position`). It should remain the same accross connectors so that they connect nicely.
 
 | Offset | World Z |
 |:------:|:-------:|
@@ -80,9 +73,38 @@ If you're going to use the connectors provided by the plugin, use this table to 
 | 4      | 270     |
 | 5      | 320     |
 
-## Adding your own connectors
+<details>
+<summary>Connectors with height variation</summary>
 
-When using blueprints, select `BP_ConveyorBelt_Connector` as parent class. When using code, extend from `AConveyorBeltConnector`.
+![](./assets/documentation-connectors-height.png)
+
+</details>
+
+## Themes
+
+The plugin includes 3 connector themes and may have more in the future:
+
+| Theme  | Description                      |
+|:------:|----------------------------------|
+| `METAL`| The default metal theme.         |
+| `WOOD` | A wood theme.                    |
+| `WORN` | A more colorful red paint theme. |
+
+<details>
+<summary>Hatch connector with different themes</summary>
+
+![](./assets/documentation-connectors-themes.png)
+
+</details>
+
+## Adding your own connectors
+ 
+When using blueprints, select `BP_ConveyorBelt_Connector` as parent class. When using code, extend from `AConveyorBeltConnector`. In general, never modify the plugin’s assets and C++ classes directly. Always extend them with your own blueprints and C++ classes.
+
+After that you can customize your connector:
+* Set the static mesh.
+* Check the `Is Reversible` flag in case the connector is two-way (like the `Wall Mount`), or uncheck if it’s one-way (like the `Hatch`).
+* Add one or more socket components as needed, setting their `Is Input` property.
 
 # Belts
 
