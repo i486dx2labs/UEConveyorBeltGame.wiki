@@ -72,18 +72,17 @@ using UnrealBuildTool;
 
 public class YourProject : ModuleRules
 {
-	public YourProject(ReadOnlyTargetRules Target) : base(Target)
-	{
-		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+    public YourProject(ReadOnlyTargetRules Target) : base(Target)
+    {
+        PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore" });
-
-		PrivateDependencyModuleNames.AddRange(new string[] { "ConveyorBeltSystem" });
-	}
+        PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore" });
+        PrivateDependencyModuleNames.AddRange(new string[] { "ConveyorBeltSystem" });
+    }
 }
 ```
-1. Modify your custom `Game Mode` class so that it implements the interface `IConveyorBeltGameModeInterface`.
-2. This interface requires implementing a single function to retrieve the Conveyor Belt System's manager - `GetConveyorBeltManager`.
+2. Modify your custom `Game Mode` class so that it implements the interface `IConveyorBeltGameModeInterface`.
+3. This interface requires implementing a single function to retrieve the Conveyor Belt System's manager - `GetConveyorBeltManager`.
 ```c++
 // CustomGameMode.h
 
@@ -121,8 +120,8 @@ AConveyorBeltManager *ACustomGameMode::GetConveyorBeltManager_Implementation()
     return ConveyorBeltManager;
 }
 ```
-3. Now follow the same steps of the section [Add the connectors to a map](./Getting-started#add-the-connectors-to-a-map).
-4. Create a `SimpleBeltBuilderActor` to build the belt.
+4. Now follow the same steps of the section [Add the connectors to a map](./Getting-started#add-the-connectors-to-a-map).
+5. Create a `SimpleBeltBuilderActor` to build the belt.
 ```c++
 // SimpleBeltBuilderActor.h
 
@@ -178,9 +177,9 @@ void ASimpleBeltBuilderActor::BeginPlay()
     }
 }
 ```
-5. Drag the `SimpleBeltBuilderActor` class to the map so that an actor is created from it.
-6. Select the created actor, set the `Upstream` and `Downstream` references with the connectors you placed previously, and also set the belt's type.
-7. Hit the `Play` button and you should see the conveyor belt (without any items being carried).
+6. Drag the `SimpleBeltBuilderActor` class to the map so that an actor is created from it.
+7. Select the created actor, set the `Upstream` and `Downstream` references with the connectors you placed previously, and also set the belt's type.
+8. Hit the `Play` button and you should see the conveyor belt (without any items being carried).
 
 # Next steps
 
