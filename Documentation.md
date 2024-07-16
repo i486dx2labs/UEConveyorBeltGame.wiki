@@ -28,7 +28,7 @@ graph TB
 
 # Sockets
 
-A socket is where a conveyor belt can either start (at an `Input Socket`) or end (at an `Output socket`). It's class (`UConveyorBeltSocket`) is an `Actor Component`, so that it can be added to connector actors - either the ones provided by the plugin, or custom ones created by you. Sockets are mostly used until a belt is created - after all, connectors may be dismantled afterwards at any moment. But they can also assist by automatically setting up item producers and consumers later on when restoring game state.
+A socket is where a conveyor belt can either start (at an `Input Socket`) or end (at an `Output socket`). It's class (`UConveyorBeltSocket`) is an `Actor Component`, so that it can be added to connector actors - either the ones provided by the plugin, or custom ones created by you. Sockets are used not just when a belt is created, but also when restoring game state later on - they assist by automatically setting up item producers and consumers (more on that later).
 
 ## Extension point
 
@@ -47,9 +47,9 @@ At runtime you will probably be raycasting to find an input socket for a new bel
 
 # Connectors
 
-Connectors are actors that can either be placed directly in the world (let's call them `detached connectors`), or inside other actors through a `Child Actor Component` (let's call them `child connectors`). Their main goal is to provide one or more input/output sockets. The plugin includes a handful of connectors you can use out of the box. The `Ground Support` and `Wall Mount` are examples of detached connectors, while the `Hatch` is supposed to be a child connector.
-
-Some connectors are `1-way` and others are `2-way` - these are reversible, that is, they can dynamically flip the sockets' orientation based on the direction of the incoming belt. In order to support placement, there are 4 flags you can use: `Can Place On Ground`, `Can Place On Foundation`, `Can Place On Wall`, `Can Place On Ceiling`.
+Connectors are actors that can either be placed directly in the world (`detached connectors`), or inside other actors through a `Child Actor Component` (`child connectors`). Their main role is to provide one or more input/output sockets. The plugin includes a handful of connectors you can use out of the box. The `Ground Support` and `Wall Mount` are examples of detached connectors, while the `Hatch` is supposed to be a child connector. After a belt is placed, the connectors used can be dismantled without problems.
+ 
+Some connectors are `1-way` and others are `2-way` - these are reversible, that is, they can dynamically flip the sockets' orientation based on the direction of the incoming belt. In order to assist with connector placement, there are 4 flags you can use: `Can Place On Ground`, `Can Place On Foundation`, `Can Place On Wall`, `Can Place On Ceiling`. These are only informative flags, hence not used at all by the plugin.
 
 <details>
 <summary>You can find all the provided connectors in the plugin's content folder</summary>
