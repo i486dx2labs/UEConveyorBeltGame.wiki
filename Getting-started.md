@@ -20,18 +20,19 @@ The steps listed below are implemented in the tutorial folder (`Content\Tutorial
 The `Conveyor Belt Manager` is a singleton object that provides all the operations to work with conveyor belts. It allows configuring a bunch of things, but for now all we need to do is to create and store it in the game mode.
 
 1. Create or open your `Game Mode` blueprint.
-1. Click `Class Settings`, find the `Interfaces` section, and under `Implemented Interfaces` select `ConveyorBeltGameModeInterface`.
+1. Click on `Class Settings`, find the `Interfaces` section, and under `Implemented Interfaces` select `ConveyorBeltGameModeInterface`.
 ![](./assets/getting-started-game-mode-add-interface.png)
 1. This interface requires implementing a single function to retrieve the Conveyor Belt System's manager - `GetConveyorBeltManager`.
 1. Let's create the manager first. Add a function named `CreateConveyorBeltManager`.
 1. This function should spawn the manager and set it to an attribute.
 1. In the `Class` parameter, use the default manager blueprint provided by the plugin: `BP_ConveyorBelt_Manager`.
 ![](./assets/getting-started-game-mode-create-manager.png)
-1. Now going back to `GetConveyorBeltManager`. After we selected the interface, this function was automatically added as an override.
-1. Open this function and implement it like shown:
+1. Add an attribute in the game mode for storing the manager, using the type: `ConveyorBeltManager`.
+1. Now open the `GetConveyorBeltManager` function (it was created automatically after you added the implemented interface).
+1. Implement it like shown:
 ![](./assets/getting-started-game-mode-get-manager.png)
 
-## Add the connectors to a map
+## Add connectors to a map
 
 1. Open or create a map.
 1. Set your custom `Game Mode` as an override in the `World Settings` tab.
@@ -120,7 +121,7 @@ AConveyorBeltManager *ACustomGameMode::GetConveyorBeltManager_Implementation()
     return ConveyorBeltManager;
 }
 ```
-4. Now follow the same steps of the section [Add the connectors to a map](./Getting-started#add-the-connectors-to-a-map).
+4. Now follow the same steps of the section [Add connectors to a map](./Getting-started#add-connectors-to-a-map).
 5. Create a `SimpleBeltBuilderActor` to build the belt.
 ```c++
 // SimpleBeltBuilderActor.h
