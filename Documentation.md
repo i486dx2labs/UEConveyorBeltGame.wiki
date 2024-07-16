@@ -175,7 +175,7 @@ If for some reason you want to add a static belt in the level, use the `BP_Conve
 
 # Items
 
-An item is a regular actor traversing the belt’s track. The belt keeps track of each item's location and ID. The later is used to build its visual representation. Items get saved when serializing the game state, and are restored later on. Check out the state management section for more details on that.
+An item is a regular actor traversing the belt's track. The belt keeps track of each item's location and ID. The later is used to build its visual representation. Items get saved when serializing the game state, and are restored later on. Check out the state management section for more details on that.
 
 ## Spawning items
 
@@ -183,7 +183,7 @@ The Manager's `Item Factory` operator is in charge of taking an item ID (an `FNa
 
 ## Item producers
 
-A conveyor belt can have an item producer, which is responsible for supplying it with items when there's enough space available in the belt's track. The item producer may also not retrieve anything, and that logic is up to you. In order to implement an item producer, you would add the `Conveyor Belt Item Producer` interface through blueprints or implement the `UConveyorBeltItemProducer` interface through C++ code. Then implement the `ProduceItem` function to return a `Conveyor Belt Item` struct. If no item is available, simply retrieve an item with ID `None` (the default value).
+A conveyor belt can have an item producer, which is responsible for supplying it with items when there's enough space available in the belt's track. The item producer may also not retrieve anything, and that logic is up to you. In order to implement an item producer, you would add the `Conveyor Belt Item Producer` interface through blueprints or implement the `IConveyorBeltItemProducer` interface through C++ code. Then implement the `ProduceItem` function to return a `Conveyor Belt Item` struct. If no item is available, simply retrieve an item with ID `None` (the default value).
 
 When building a belt or restoring game state, the plugin will try to automatically set the belt's item producer based on the input socket's connector. If such connector is a child actor of a parent that implements the item producer interface, it will be used. Another possibility is for the connector to be an item producer itself. If none of these are true, you should set the item producer reference yourself (when building the belt for the first time, or later when restoring game state).
 
@@ -196,7 +196,7 @@ When building a belt or restoring game state, the plugin will try to automatical
 
 ## Item consumers
 
-A conveyor belt can have an item consumer, which is responsible for dealing with items that have reached the end of the belt's track. The item consumer may also decide not to consume the item, making the belt stuck. When the belt is stuck, the item consumer will still be invoked regularly but not on every frame. In order to implement an item consumer, you would add the `Conveyor Belt Item Consumer` interface through blueprints or implement the `UConveyorBeltItemConsumer` interface through C++ code. Then implement the `ConsumeItem` function to run custom logic and retrieve a boolean indicating whether the item was consumed or not.
+A conveyor belt can have an item consumer, which is responsible for dealing with items that have reached the end of the belt's track. The item consumer may also decide not to consume the item, making the belt stuck. When the belt is stuck, the item consumer will still be invoked regularly but not on every frame. In order to implement an item consumer, you would add the `Conveyor Belt Item Consumer` interface through blueprints or implement the `IConveyorBeltItemConsumer` interface through C++ code. Then implement the `ConsumeItem` function to run custom logic and retrieve a boolean indicating whether the item was consumed or not.
 
 When building a belt or restoring game state, the plugin will try to automatically set the belt's item consumer based on the output socket's connector. If such connector is a child actor of a parent that implements the item consumer interface, it will be used. Another possibility is for the connector to be an item consumer itself. If none of these are true, you should set the item consumer reference yourself (when building the belt for the first time, or later when restoring game state).
 
@@ -209,13 +209,41 @@ When building a belt or restoring game state, the plugin will try to automatical
 
 # State management
 
+The plugin assists you in the save-restore task by supplying a snapshot of belts, connectors, and items found in the level, but serializing/deserializing the whole game state is still up to you.
+
 ## Serialization ID
+
+Belts and connectors have an unique `Serialization ID` attribute that's automatically generated when they are spawned. With this ID we can store the references between actors and restore them correctly later on. If you're placing belts/connectors manually in the levels, make sure to press the `Refresh Serialization ID` in case you duplicate such actors, otherwise the ID will be duplicated as well. Also, when serializing your own actors that contain child connector actors (eg: buildings/factories), make sure to have their connectors' `Serialization ID` saved/restored before using the plugin's `Serializer` operator.
+
+<details>
+<summary>Example of a connector's serialization ID</summary>
+
+![](./assets/documentation-state-serialization-id.png)
+
+</details>
+
+## Socket names
+
+Socket names (set in the actor's component hierarchy) are used to map which belt they're attached to. So in order to properly restore conveyor belt state, do not rename socket component names after they're created. Doing so will cause the belt to lose track of its sockets.
 
 ## Saving state
 
+1. Get a reference to the Manager's `Serializer` operator.
+1. Invoke the `GetWorldState` function.
+1. Include the retrieved struct as part of your game's complete save data.
+1. Save it as you wish (the plugin doesn't assist with this).
+
 ## Restoring state
 
-## Custom data
+1. Load the save data (the plugin doesn't assist with this).
+1. Get a reference to the Manager's `Serializer` operator.
+1. Invoke the `RestoreWorldState` function passing the conveyor belt state (the state that was generated when calling the `GetWorldState` function previously).
+
+Finally, you might need to manually set item producers/consumers on each belt manually after a state restore, on cases that cannot be automatically identified by the plugin. Check out the item producers/consumers section for more details on such cases.
+
+## Serializing custom data
+
+In case you need to serialize additional data for belts and/or connectors, override their `GetState` and `RestoreState` functions. Their state struct have extra mapping fields to serialize `ints`, `floats`, and `bools`.
 
 # Other considerations
 
