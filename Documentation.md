@@ -146,7 +146,7 @@ As explained in the section above, you can skip using these operators if you spe
 
 ## Upgrading and downgrading
 
-Use the Manager's `Replacer` operator to replace a conveyor belt instance by another one that takes the specified belt type. It can be used to either upgrade and downgrade belts, for instance.
+In order to upgrade or downgrade belts, they need to be swapped by another belt instance of the new type. Therefore, in order to accomplish such tasks use the Manager's `Replacer` operator. You can either use the more generic `Replace` function, or the specific `Upgrade` and `Downgrade` ones. The specific functions rely on the operator's `BeltTypes` array to identify the next/previous belt types. If you're using custom belts, make sure to update this array accordingly.
 
 <details>
 <summary>Replacing a belt</summary>

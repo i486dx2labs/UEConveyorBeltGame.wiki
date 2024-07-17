@@ -1,3 +1,8 @@
+# 1.8 (2024-00-00)
+
+Operator changes:
+* The Replacer now has two functions to ease upgrading and downgrading belts.
+
 # 1.7.1 (2024-07-12)
 
 Fix to including 2 missing files in the packaged build.
