@@ -1,11 +1,15 @@
 # 1.8 (2024-00-00)
 
-Operator changes:
-* The Replacer now has two functions to ease upgrading and downgrading belts.
+* The Replacer operator now has two functions to ease upgrading and downgrading belts. If you're using custom belt types, make sure to configure the Replacer's `BeltTypes` array so that the plugin knows the next/previous belt types.
+* Sockets can now be both input and output at the same time. The idea is to simplify the tracing later when you're searching for sockets in the world to build conveyor belts. Overlapping sockets can be tricky to handle, and require a multi line trace instead of the cheaper single line trace. Please be advised this is a breaking change because it deletes the secondary socket of the ground support and the wall connectors. Instead of having two sockets, now they have only a single one called `Socket`.
+* Due to the conceptual change above, the `Socket` class had some methods added/changed to make it clear the end they are related to: `IsAvailableAsInput()`, `IsAvailableAsOutput()`, `HasInputBelt()`, `HasOutputBelt()`, `AttachInputBelt(...)`, `AttachOutputBelt(...)`.
+* Renamed the hatch blueprints to align with their socket types:
+  * `BP_ConveyorBelt_Support_Hatch_Out` -> `BP_ConveyorBelt_Support_Hatch_Input` (this hatch has a single input socket, where a belt can start)
+  * `BP_ConveyorBelt_Support_Hatch_In` -> `BP_ConveyorBelt_Support_Hatch_Output` (this hatch has a single output socket, where a belt can end)
 
 # 1.7.1 (2024-07-12)
 
-Fix to including 2 missing files in the packaged build.
+Fix to include 2 missing files in the packaged build.
 
 # 1.7 (2024-07-11)
 

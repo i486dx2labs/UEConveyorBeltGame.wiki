@@ -36,7 +36,7 @@ The `Extension Point Distance` property can be used to add a virtual point direc
 
 ## Raycasting
 
-At runtime you will probably be raycasting to find an input socket for a new belt. Then you might want to either place a spawned ground connector, or snap the end of the belt to an existing output socket. To accomplish these tasks you should run a [Multi Line Trace by Channel](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-a-multi-line-trace-raycast-by-channel-in-unreal-engine?application_version=5.3) using `Camera` as the trace channel. Sockets have a `Sphere Collider` that are configured to overlap with the camera channel. The reason to do a multi instead of a single line trace is that sockets might be placed on the same location (e.g.: as it happens in the `Ground Support` connector).
+At runtime you will probably be raycasting to find an input socket for a new belt. Then you might want to either place a spawned ground connector, or snap the end of the belt to an existing output socket. To accomplish these tasks you should run a [Single Line Trace by Channel](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-a-single-line-trace-raycast-by-channel-in-unreal-engine?application_version=5.3) using `Camera` as the trace channel. Sockets have a `Sphere Collider` that are configured to overlap with the camera channel. The Ground Support and Wall connectors have a single socket that serves both as input and output. If for some reason you have multiple sockets overlapping each other, do a [Multi Line Trace by Channel](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-a-multi-line-trace-raycast-by-channel-in-unreal-engine?application_version=5.3) instead.
 
 <details>
 <summary>Multi line trace being used in the example project</summary>
@@ -152,6 +152,13 @@ In order to upgrade or downgrade belts, they need to be swapped by another belt 
 <summary>Replacing a belt</summary>
 
 ![](./assets/documentation-belts-replacing.png)
+
+</details>
+
+<details>
+<summary>Upgrading a belt</summary>
+
+![](./assets/documentation-belts-upgrading.png)
 
 </details>
 
