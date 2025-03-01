@@ -1,4 +1,9 @@
-# 1.8 (2024-00-00)
+# 1.9 (2025-03-01)
+
+* Release the plugin for UE 5.5.
+* Fixes a potential issue related to Garbage Collection releasing a connector's original material. This property can be used to restore the connector's original style after applying a selection/focus hologram effect, for instance.
+
+# 1.8 (2024-08-16)
 
 * The Replacer operator now has two functions to ease upgrading and downgrading belts. If you're using custom belt types, make sure to configure the Replacer's `BeltTypes` array so that the plugin knows the next/previous belt types.
 * Sockets can now be both input and output at the same time. The idea is to simplify the tracing later when you're searching for sockets in the world to build conveyor belts. Overlapping sockets can be tricky to handle, and require a multi line trace instead of the cheaper single line trace. Please be advised this is a breaking change because it deletes the secondary socket of the ground support and the wall connectors. Instead of having two sockets, now they have only a single one called `Socket`.
